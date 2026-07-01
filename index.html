@@ -1,0 +1,183 @@
+<!-- Portfolio Project - For Educational Use Only -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoaazVerse Library | مكتبتك الرقمية</title>
+<meta name="description" content="مكتبة MoaazVerse الرقمية: مجموعة كتب مختارة في مختلف المجالات، متاحة للتصفح والتحميل مجانًا.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MoaazVerse Library | مكتبتك الرقمية">
+<meta property="og:description" content="مكتبة رقمية مفتوحة تضم كتبًا في مختلف المجالات، متاحة للتصفح والتحميل مجانًا.">
+<meta property="og:image" content="images/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MoaazVerse Library | مكتبتك الرقمية">
+<meta name="twitter:description" content="مكتبة رقمية مفتوحة تضم كتبًا في مختلف المجالات، متاحة للتصفح والتحميل مجانًا.">
+<meta name="twitter:image" content="images/logo.png">
+<link rel="icon" href="images/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora-blob b1"></span>
+    <span class="aurora-blob b2"></span>
+    <span class="aurora-blob b3"></span>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">
+      <div class="logo-badge"><img src="images/logo.png" alt="MoaazVerse logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px;"></div>
+      MoaazVerse
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#library" data-cat="all" class="nav-cat-link active">كل المجالات</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-add-btn" id="openAddBookBtn">+ إضافة كتاب</button>
+      <button class="nav-toggle" id="navToggle" aria-label="فتح قائمة المجالات" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <button class="nav-theme-btn" id="navThemeBtn" aria-label="تبديل الوضع الليلي">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <span class="hero-eyebrow">مكتبة رقمية مفتوحة</span>
+    <h1>اقرأ بلا حدود مع <span>MoaazVerse</span></h1>
+    <p>مجموعة مختارة من الكتب في مختلف المجالات، متاحة للتصفح والتحميل مجانًا في أي وقت ومن أي مكان.</p>
+    <a href="#library" class="hero-btn">
+      تصفح المكتبة
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+    </a>
+    <div class="hero-stats">
+      <div><strong id="statTotal">--</strong><span>كتاب متاح</span></div>
+      <div><strong id="statCats">--</strong><span>مجال</span></div>
+      <div><strong>مجاني</strong><span>100%</span></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTROLS ===== -->
+  <section class="controls-section" id="library">
+    <div class="controls">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="ابحث بالعنوان أو المؤلف...">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+      </div>
+      <select id="categoryFilter">
+        <option value="all">كل المجالات</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>مكتبة الكتب</h2>
+    <span id="resultsCount"></span>
+  </div>
+
+  <!-- ===== LOADER (skeleton) ===== -->
+  <div class="skeleton-grid" id="loaderWrap">
+    <!-- 8 skeleton placeholders while data loads -->
+    <div class="skeleton-card"><div class="skeleton-cover"></div><div class="skeleton-lines"><div class="skeleton-line w40"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div><div class="skeleton-line btn"></div></div></div>
+    <div class="skeleton-card"><div class="skeleton-cover"></div><div class="skeleton-lines"><div class="skeleton-line w40"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div><div class="skeleton-line btn"></div></div></div>
+    <div class="skeleton-card"><div class="skeleton-cover"></div><div class="skeleton-lines"><div class="skeleton-line w40"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div><div class="skeleton-line btn"></div></div></div>
+    <div class="skeleton-card"><div class="skeleton-cover"></div><div class="skeleton-lines"><div class="skeleton-line w40"></div><div class="skeleton-line w60"></div><div class="skeleton-line w40"></div><div class="skeleton-line btn"></div></div></div>
+  </div>
+
+  <!-- ===== GRID ===== -->
+  <div class="books-grid" id="booksGrid"></div>
+
+  <!-- ===== EMPTY STATE ===== -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="emoji">📭</div>
+    <h3>لم يتم العثور على كتب</h3>
+    <p>جرّب كلمة بحث مختلفة أو غيّر الفلتر المختار.</p>
+  </div>
+
+  <!-- ===== PAGINATION ===== -->
+  <div class="pagination" id="pagination" style="display:none;">
+    <button class="page-btn" id="prevBtn">‹ السابق</button>
+    <span class="page-indicator" id="pageIndicator">1 / 1</span>
+    <button class="page-btn" id="nextBtn">التالي ›</button>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="MoaazVerse logo" class="footer-logo">
+        <span>MoaazVerse</span>
+      </div>
+      <p class="footer-copy">© <span id="footerYear"></span> Ahmed Elmoaaz. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+      <div class="modal-body">
+        <img src="" alt="" class="modal-cover" id="modalCover">
+        <div class="modal-content">
+          <span class="book-badge" id="modalBadge"></span>
+          <h2 id="modalTitle"></h2>
+          <p class="modal-author" id="modalAuthor"></p>
+          <p class="modal-desc" id="modalDesc"></p>
+          <a href="#" class="modal-download" id="modalDownload" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            تحميل الكتاب
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADD BOOK MODAL ===== -->
+  <div class="modal-overlay" id="addBookOverlay">
+    <div class="modal add-book-modal">
+      <button class="modal-close" id="addBookClose" aria-label="إغلاق">✕</button>
+      <div class="add-book-content">
+        <h2>إضافة كتاب جديد</h2>
+        <p class="add-book-sub">املأ البيانات وارفع ملف الـ PDF، وهيظهر الكتاب في المكتبة مباشرة ويقدر أي حد يحمّله.</p>
+        <form id="addBookForm" novalidate>
+          <div class="form-row">
+            <label for="fieldTitle">عنوان الكتاب *</label>
+            <input type="text" id="fieldTitle" maxlength="150" required>
+          </div>
+          <div class="form-row">
+            <label for="fieldAuthor">اسم المؤلف</label>
+            <input type="text" id="fieldAuthor" maxlength="100">
+          </div>
+          <div class="form-row">
+            <label for="fieldCategory">التصنيف</label>
+            <input type="text" id="fieldCategory" list="categoryList" placeholder="مثال: فلسفة، أدب، اقتصاد...">
+            <datalist id="categoryList"></datalist>
+          </div>
+          <div class="form-row">
+            <label for="fieldDesc">وصف مختصر</label>
+            <textarea id="fieldDesc" rows="3" maxlength="400"></textarea>
+          </div>
+          <div class="form-row">
+            <label for="fieldPdf">ملف الكتاب (PDF) *</label>
+            <input type="file" id="fieldPdf" accept="application/pdf" required>
+            <span class="form-hint">يفضّل ألا يتجاوز حجم الملف حوالي 25 ميجابايت لضمان نجاح الرفع.</span>
+          </div>
+          <div class="form-row">
+            <label for="fieldCover">صورة الغلاف (اختياري)</label>
+            <input type="file" id="fieldCover" accept="image/*">
+          </div>
+          <input type="text" id="fieldWebsite" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-msg" id="addBookMsg"></div>
+          <button type="submit" class="form-submit-btn" id="addBookSubmitBtn">نشر الكتاب</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<script src="main.js"></script>
+</body>
+</html>
